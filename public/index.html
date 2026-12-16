@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Campus Announcements</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">Campus Announcements</a>
+      <nav class="header-nav">
+        <a id="student-auth-link" href="/student.html" class="nav-link">Student Login</a>
+        <a href="/admin.html" class="nav-link">Admin Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="student-banner" class="student-banner hidden" aria-live="polite">
+      <div class="student-banner-info">
+        <strong id="student-welcome"></strong>
+        <span id="student-dept-label" class="student-banner-sub"></span>
+      </div>
+      <div class="header-nav">
+        <button id="enable-notifications-btn" type="button" class="btn btn-sm hidden">Allow Notifications</button>
+        <button id="student-logout-btn" type="button" class="btn btn-secondary btn-sm">Sign Out</button>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Filter announcements">
+      <label for="department-filter">Filter Announcements</label>
+      <select id="department-filter">
+        <option value="">All Departments</option>
+      </select>
+    </section>
+
+    <div id="error-banner" class="alert alert-error hidden" role="alert"></div>
+
+    <section id="announcements-list" class="announcements-list" aria-live="polite">
+      <p class="status-text">Loading announcements...</p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
