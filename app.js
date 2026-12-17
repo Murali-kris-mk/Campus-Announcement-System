@@ -6,6 +6,7 @@ const student = require("./router/student")
 const {postlogin} =require("./middleware/getlogin")
 require("dotenv").config()
 
+
 app.use(express.json())
 app.use(express.static("./public"))
 
