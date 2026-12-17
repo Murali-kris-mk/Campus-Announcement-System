@@ -20,7 +20,7 @@ app.use( (req,res)=>{
     error : "page not found"
  })
 })
-app.listen(process.env.PORT,() =>
+app.listen(5000,() =>
 {
-    console.log(`the server is running on port ${process.env.PORT}`)
+    console.log(`the server is running on port 5000`)
 })

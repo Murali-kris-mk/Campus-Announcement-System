@@ -1,5 +1,5 @@
 const { resolve } = require("path");
-const newNpath = resolve(__dirname,"dataInterface","newNotice.json")
+const newNpath = resolve(__dirname,"../dataInterface","newNotice.json")
 const {writeFile} = require("node:fs/promises")
 
 async function putnotice (req,res){
@@ -12,15 +12,15 @@ async function putnotice (req,res){
   }
   try{
     const newNotice = {
-        title,
-        dept,
-        priority,
-        message,
-        timer
+        title :title,
+        dept : dept,
+        priority : priority,
+        message : message,
+        timer :timer
     }
     await writeFile(newNpath,JSON.stringify(newNotice,null,"\t"))
     res.status(201).json({
-        result : newNotion,
+        result : newNotice,
         code : 201
     })
   }
