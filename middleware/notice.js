@@ -1,6 +1,7 @@
 const { resolve } = require("path");
-const newNpath = resolve(__dirname,"../dataInterface","newNotice.json")
+const newNpath = resolve(__dirname,"../dataInterfacere","newNotice.json")
 const {writeFile} = require("node:fs/promises")
+
 
 async function putnotice (req,res){
   const {title , dept , priority , message , timer} = req.body
@@ -18,7 +19,7 @@ async function putnotice (req,res){
         message : message,
         timer :timer
     }
-    await writeFile(newNpath,JSON.stringify(newNotice,null,"\t"))
+    await writeFile(newNpath,JSON.stringify(newNotice,null,"\t"),{ flag: 'a' })
     res.status(201).json({
         result : newNotice,
         code : 201
@@ -33,9 +34,22 @@ async function putnotice (req,res){
 
 }
 
+async function allNotice(req,res){
+  try{
+    const allNotice = await readFile(newNpath,"utf-8")
+    res.status(200).json(JSON.stringify(allNotice,null,"\t"))
+  }
+  catch(err){
+    res.status(400).json({
+     error : err.message,
+     code :  401
+    })
+  }
+}
 
 
 
 module.exports = {
-    putnotice
+    putnotice,
+    allNotice
 }
